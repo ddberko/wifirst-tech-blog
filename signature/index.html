@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wifirst email signature</title>
+<style>
+  :root { --blue:#008cc7; --ink:#1d2b36; --muted:#667784; --line:#dfe6ea; --bg:#f5f8fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Verdana, Geneva, sans-serif; color:var(--ink); background:var(--bg); font-size:14px; line-height:1.5; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:16px; padding-bottom:16px; }
+  h1 { font-size:20px; font-weight:normal; color:var(--blue); margin:0; }
+  .lang button { font:inherit; font-size:12px; border:1px solid var(--line); background:#fff; color:var(--muted); padding:5px 10px; cursor:pointer; }
+  .lang button:first-child { border-radius:4px 0 0 4px; } .lang button:last-child { border-radius:0 4px 4px 0; }
+  .lang button + button { border-left:0; }
+  .lang button[aria-pressed="true"] { background:var(--blue); border-color:var(--blue); color:#fff; }
+  main { padding:24px 0 56px; }
+  .intro { color:var(--muted); margin:0 0 20px; max-width:760px; }
+  .grid { display:grid; grid-template-columns:minmax(280px, 360px) 1fr; gap:20px; align-items:start; }
+  @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  section.card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:20px; }
+  h2 { font-size:14px; font-weight:bold; margin:0 0 14px; }
+  h2 .n { display:inline-block; width:22px; height:22px; line-height:22px; text-align:center; border-radius:50%; background:var(--blue); color:#fff; font-size:12px; margin-right:8px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 3px; }
+  input[type=text], input[type=email], input[type=url] { width:100%; font:inherit; font-size:13px; padding:7px 9px; border:1px solid var(--line); border-radius:4px; outline:none; color:var(--ink); }
+  input:focus { border-color:var(--blue); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  fieldset { border:0; padding:0; margin:14px 0 0; }
+  legend { font-size:12px; color:var(--muted); padding:0; margin-bottom:6px; }
+  .opt { display:flex; gap:8px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:4px; margin-bottom:6px; cursor:pointer; }
+  .opt:has(input:checked) { border-color:var(--blue); background:#f0f9fd; }
+  .opt input { margin-top:3px; }
+  .opt b { display:block; font-size:13px; font-weight:normal; color:var(--ink); }
+  .opt small { color:var(--muted); font-size:11px; }
+  .preview { background:#fff; border:1px dashed var(--line); border-radius:4px; padding:18px 14px; overflow-x:auto; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px; }
+  .btn { font:inherit; font-size:13px; border-radius:4px; padding:9px 16px; cursor:pointer; border:1px solid var(--blue); }
+  .btn.primary { background:var(--blue); color:#fff; }
+  .btn.ghost { background:#fff; color:var(--blue); }
+  .status { font-size:12px; color:#1a7f4b; min-height:18px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--line); margin-bottom:14px; }
+  .tabs button { font:inherit; font-size:13px; background:none; border:0; border-bottom:2px solid transparent; padding:8px 12px; cursor:pointer; color:var(--muted); margin-bottom:-1px; }
+  .tabs button[aria-selected="true"] { color:var(--blue); border-bottom-color:var(--blue); }
+  .panel ol { margin:0; padding-left:20px; } .panel li { margin-bottom:7px; }
+  .panel h3 { font-size:13px; margin:14px 0 6px; }
+  .note { font-size:12px; color:var(--muted); background:var(--bg); border-left:3px solid var(--blue); padding:8px 12px; margin:12px 0 0; }
+  .stack > * + * { margin-top:20px; }
+  footer { color:var(--muted); font-size:12px; margin-top:24px; }
+  kbd { font-family:inherit; font-size:12px; border:1px solid var(--line); border-radius:3px; padding:0 4px; background:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 data-i18n="title"></h1>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="fr">Français</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro" data-i18n="intro"></p>
+  <div class="grid">
+
+    <section class="card">
+      <h2><span class="n">1</span><span data-i18n="s1"></span></h2>
+      <div class="row2">
+        <div><label for="f-first" data-i18n="first"></label><input type="text" id="f-first" autocomplete="given-name"></div>
+        <div><label for="f-last" data-i18n="last"></label><input type="text" id="f-last" autocomplete="family-name"></div>
+      </div>
+      <label for="f-role" data-i18n="role"></label><input type="text" id="f-role" autocomplete="organization-title">
+      <div class="row2">
+        <div><label for="f-mobile" data-i18n="mobile"></label><input type="text" id="f-mobile" placeholder="+33 6 00 00 00 00"></div>
+        <div><label for="f-phone" data-i18n="phone"></label><input type="text" id="f-phone" placeholder="+33 1 00 00 00 00"></div>
+      </div>
+      <label for="f-address" data-i18n="address"></label><input type="text" id="f-address" value="26 rue de Berri 75008 Paris">
+      <label for="f-email" data-i18n="email"></label><input type="email" id="f-email" placeholder="first.last@wifirst.com">
+      <label for="f-linkedin" data-i18n="linkedin"></label><input type="url" id="f-linkedin" placeholder="https://www.linkedin.com/in/…">
+      <label for="f-opt1" data-i18n="opt1"></label><input type="text" id="f-opt1">
+      <label for="f-opt2" data-i18n="opt2"></label><input type="text" id="f-opt2">
+
+      <fieldset>
+        <legend data-i18n="banner"></legend>
+        <label class="opt"><input type="radio" name="banner" value="ni" checked><span><b data-i18n="b_ni"></b><small data-i18n="b_ni_d"></small></span></label>
+        <label class="opt"><input type="radio" name="banner" value="wanw"><span><b data-i18n="b_wanw"></b><small data-i18n="b_wanw_d"></small></span></label>
+      </fieldset>
+    </section>
+
+    <div class="stack">
+      <section class="card">
+        <h2><span class="n">2</span><span data-i18n="s2"></span></h2>
+        <div class="preview"><div id="signature"></div></div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="copy-rich" data-i18n="copy"></button>
+          <button type="button" class="btn ghost" id="copy-html" data-i18n="copyhtml"></button>
+          <span class="status" id="status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">3</span><span data-i18n="s3"></span></h2>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-tab="gmail">Gmail</button>
+          <button type="button" role="tab" data-tab="outlook">Outlook</button>
+          <button type="button" role="tab" data-tab="apple">Apple Mail</button>
+          <button type="button" role="tab" data-tab="other" data-i18n="t_other"></button>
+        </div>
+        <div class="panel" id="panel"></div>
+      </section>
+    </div>
+  </div>
+  <footer data-i18n="footer"></footer>
+</main>
+
+<script>
+/* ---------- Configuration: the only values to change when assets move ---------- */
+var CONFIG = {
+  site: "https://www.wifirst.fr/en",
+  logo: "https://static.wifirst.net/images/logo_bleu_120px.png",   // 120 x 38
+  bannerBase: new URL("img/", location.href).href,                  // -> https://static.wifirst.net/images/ once the banners are hosted there
+  banners: {
+    ni:   { file: "banner-network-intelligence.png", alt: "Wifirst - Network Intelligence", w: 447, h: 80 },
+    wanw: { file: "banner-we-are-now-wifirst.png",   alt: "We are now Wifirst",              w: 447, h: 80 }
+  }
+};
+
+/* ---------- Page texts ---------- */
+var I18N = {
+  en: {
+    title: "Wifirst email signature",
+    intro: "Create your Wifirst signature in three steps. It is in English by default, shows the group banner, and works in Gmail, Outlook and Apple Mail.",
+    s1: "Fill in your details", s2: "Check and copy your signature", s3: "Install it in your mail client",
+    first: "First name", last: "Last name", role: "Job title (in English)", mobile: "Mobile", phone: "Landline (optional)",
+    address: "Office address", email: "Email (optional)", linkedin: "LinkedIn profile (optional)",
+    opt1: "Extra line 1 (optional, e.g. support hotline)", opt2: "Extra line 2 (optional)",
+    banner: "Banner",
+    b_ni: "Network Intelligence", b_ni_d: "Default for everyone in the group.",
+    b_wanw: "We are now Wifirst", b_wanw_d: "For hotsplots and The Cloud teams during the transition.",
+    copy: "Copy signature", copyhtml: "Copy HTML code", copied: "Copied. Now paste it in your mail client.", copiedhtml: "HTML code copied.",
+    copyfail: "Automatic copy failed: select the signature with your mouse and press Ctrl/Cmd + C.",
+    t_other: "Phone & others",
+    ph_first: "First name", ph_last: "Last name", ph_role: "Job title",
+    footer: "Questions or display issues? Contact sysadmin@wifirst.com.",
+    gmail: "<ol><li>Click <b>Copy signature</b> above.</li><li>In Gmail, click the gear icon, then <b>See all settings</b>.</li><li>In the <b>General</b> tab, scroll to <b>Signature</b>, click <b>Create new</b> and name it “Wifirst”.</li><li>Click in the box on the right and paste (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>V</kbd>).</li><li>Under <b>Signature defaults</b>, select your <b>@wifirst.com</b> address, then choose “Wifirst” for new emails and for replies/forwards.</li><li>Scroll to the bottom and click <b>Save changes</b>.</li></ol><p class='note'>Signatures are set per sending address. If you still send from another address (@wifirst.fr, @hotsplots.de, @thecloud.eu…), repeat step 5 for it. Your default sending address is switched to @wifirst.com by IT: nothing to do on your side.</p>",
+    outlook: "<h3>New Outlook and Outlook on the web</h3><ol><li>Click <b>Copy signature</b> above.</li><li>Open <b>Settings</b> (gear icon) &gt; <b>Accounts</b> &gt; <b>Signatures</b>.</li><li>Click <b>New signature</b>, name it “Wifirst” and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Under <b>Select default signatures</b>, choose it for new messages and for replies/forwards, then <b>Save</b>.</li></ol><h3>Classic Outlook for Windows</h3><ol><li><b>File</b> &gt; <b>Options</b> &gt; <b>Mail</b> &gt; <b>Signatures…</b></li><li>Click <b>New</b>, name it “Wifirst”, paste in the edit box. If a paste icon appears, pick <b>Keep Source Formatting</b>.</li><li>On the right, pick your account and set the signature for new messages and replies/forwards. Click <b>OK</b>.</li></ol><h3>Outlook for Mac</h3><ol><li><b>Outlook</b> &gt; <b>Settings</b> &gt; <b>Signatures</b>, click <b>+</b>.</li><li>Paste, name it “Wifirst”, save and close the editor.</li><li>Under <b>Choose default signature</b>, select your account and the signature.</li></ol>",
+    apple: "<ol><li>Click <b>Copy signature</b> above.</li><li>In Mail, open <b>Mail</b> &gt; <b>Settings</b> &gt; <b>Signatures</b>.</li><li>Select your Wifirst account in the left column, then click <b>+</b> and name the signature “Wifirst”.</li><li>Untick <b>Always match my default message font</b>.</li><li>Click in the right-hand box, delete its content and paste (<kbd>Cmd</kbd> + <kbd>V</kbd>).</li><li>In <b>Choose Signature</b>, select “Wifirst”. Close the window.</li></ol><p class='note'>Images may show as a small placeholder in the settings window. They display normally in your emails.</p>",
+    other: "<h3>Gmail app (Android, iPhone)</h3><p>The app only supports plain-text mobile signatures. Leave the mobile signature empty in the app settings: your Gmail web signature is then used.</p><h3>iPhone / iPad Mail</h3><ol><li>From your computer, send yourself an email containing your new signature.</li><li>On the phone, open it, press and hold on the signature, <b>Select All</b> within it, then <b>Copy</b>.</li><li>Go to <b>Settings</b> &gt; <b>Apps</b> &gt; <b>Mail</b> &gt; <b>Signature</b> and paste. If the formatting is lost, shake the phone and tap <b>Undo</b>.</li></ol><h3>Thunderbird and other clients</h3><ol><li>Click <b>Copy HTML code</b> above.</li><li>In Thunderbird: <b>Account Settings</b>, tick <b>Use HTML</b> under “Signature text” and paste the code.</li><li>In any other client: look for the signature setting and paste either the signature or the HTML code.</li></ol>"
+  },
+  de: {
+    title: "Wifirst E-Mail-Signatur",
+    intro: "Erstellen Sie Ihre Wifirst-Signatur in drei Schritten. Sie ist standardmäßig auf Englisch, enthält das Banner der Gruppe und funktioniert in Gmail, Outlook und Apple Mail.",
+    s1: "Angaben ausfüllen", s2: "Signatur prüfen und kopieren", s3: "Im E-Mail-Programm einrichten",
+    first: "Vorname", last: "Nachname", role: "Position (auf Englisch)", mobile: "Mobil", phone: "Festnetz (optional)",
+    address: "Büroadresse", email: "E-Mail (optional)", linkedin: "LinkedIn-Profil (optional)",
+    opt1: "Zusatzzeile 1 (optional, z. B. Support-Hotline)", opt2: "Zusatzzeile 2 (optional)",
+    banner: "Banner",
+    b_ni: "Network Intelligence", b_ni_d: "Standard für alle in der Gruppe.",
+    b_wanw: "We are now Wifirst", b_wanw_d: "Für die Teams von hotsplots und The Cloud während der Übergangsphase.",
+    copy: "Signatur kopieren", copyhtml: "HTML-Code kopieren", copied: "Kopiert. Jetzt im E-Mail-Programm einfügen.", copiedhtml: "HTML-Code kopiert.",
+    copyfail: "Automatisches Kopieren fehlgeschlagen: Signatur mit der Maus markieren und Strg/Cmd + C drücken.",
+    t_other: "Smartphone & andere",
+    ph_first: "Vorname", ph_last: "Nachname", ph_role: "Job title",
+    footer: "Fragen oder Darstellungsprobleme? Wenden Sie sich an sysadmin@wifirst.com.",
+    gmail: "<ol><li>Oben auf <b>Signatur kopieren</b> klicken.</li><li>In Gmail auf das Zahnrad und dann auf <b>Alle Einstellungen aufrufen</b> klicken.</li><li>Im Tab <b>Allgemein</b> zu <b>Signatur</b> scrollen, <b>Neu erstellen</b> wählen und „Wifirst“ als Namen eingeben.</li><li>In das Feld rechts klicken und einfügen (<kbd>Strg</kbd>/<kbd>Cmd</kbd> + <kbd>V</kbd>).</li><li>Unter <b>Standardeinstellungen für Signaturen</b> Ihre <b>@wifirst.com</b>-Adresse auswählen und „Wifirst“ für neue E-Mails sowie für Antworten/Weiterleitungen festlegen.</li><li>Ganz nach unten scrollen und <b>Änderungen speichern</b> klicken.</li></ol><p class='note'>Signaturen gelten pro Absenderadresse. Wenn Sie noch von einer anderen Adresse senden (@hotsplots.de, @thecloud.eu, @wifirst.fr …), wiederholen Sie Schritt 5 dafür. Ihre Standard-Absenderadresse wird von der IT auf @wifirst.com umgestellt: Sie müssen nichts tun.</p>",
+    outlook: "<h3>Neues Outlook und Outlook im Web</h3><ol><li>Oben auf <b>Signatur kopieren</b> klicken.</li><li><b>Einstellungen</b> (Zahnrad) &gt; <b>Konten</b> &gt; <b>Signaturen</b> öffnen.</li><li><b>Neue Signatur</b> wählen, „Wifirst“ nennen und einfügen (<kbd>Strg</kbd> + <kbd>V</kbd>).</li><li>Unter <b>Standardsignaturen auswählen</b> die Signatur für neue Nachrichten und für Antworten/Weiterleitungen festlegen, dann <b>Speichern</b>.</li></ol><h3>Klassisches Outlook für Windows</h3><ol><li><b>Datei</b> &gt; <b>Optionen</b> &gt; <b>E-Mail</b> &gt; <b>Signaturen…</b></li><li><b>Neu</b> klicken, „Wifirst“ nennen und im Bearbeitungsfeld einfügen. Falls ein Einfüge-Symbol erscheint: <b>Ursprüngliche Formatierung beibehalten</b>.</li><li>Rechts Ihr Konto wählen und die Signatur für neue Nachrichten und Antworten/Weiterleitungen festlegen. Mit <b>OK</b> bestätigen.</li></ol><h3>Outlook für Mac</h3><ol><li><b>Outlook</b> &gt; <b>Einstellungen</b> &gt; <b>Signaturen</b>, auf <b>+</b> klicken.</li><li>Einfügen, „Wifirst“ nennen, speichern und den Editor schließen.</li><li>Unter <b>Standardsignatur auswählen</b> Ihr Konto und die Signatur wählen.</li></ol>",
+    apple: "<ol><li>Oben auf <b>Signatur kopieren</b> klicken.</li><li>In Mail <b>Mail</b> &gt; <b>Einstellungen</b> &gt; <b>Signaturen</b> öffnen.</li><li>Links Ihren Wifirst-Account auswählen, auf <b>+</b> klicken und die Signatur „Wifirst“ nennen.</li><li>Das Häkchen bei <b>Immer meine Standardschrift verwenden</b> entfernen.</li><li>In das rechte Feld klicken, den Inhalt löschen und einfügen (<kbd>Cmd</kbd> + <kbd>V</kbd>).</li><li>Bei <b>Signatur auswählen</b> „Wifirst“ wählen. Fenster schließen.</li></ol><p class='note'>Bilder erscheinen im Einstellungsfenster eventuell nur als Platzhalter. In Ihren E-Mails werden sie normal angezeigt.</p>",
+    other: "<h3>Gmail-App (Android, iPhone)</h3><p>Die App unterstützt nur mobile Signaturen als reinen Text. Lassen Sie die mobile Signatur in den App-Einstellungen leer: Dann wird Ihre Gmail-Web-Signatur verwendet.</p><h3>Mail auf iPhone / iPad</h3><ol><li>Senden Sie sich vom Computer eine E-Mail mit Ihrer neuen Signatur.</li><li>Auf dem iPhone die E-Mail öffnen, die Signatur gedrückt halten, markieren und <b>Kopieren</b>.</li><li>Unter <b>Einstellungen</b> &gt; <b>Apps</b> &gt; <b>Mail</b> &gt; <b>Signatur</b> einfügen. Geht die Formatierung verloren: iPhone schütteln und <b>Widerrufen</b> tippen.</li></ol><h3>Thunderbird und andere Programme</h3><ol><li>Oben auf <b>HTML-Code kopieren</b> klicken.</li><li>In Thunderbird: <b>Konten-Einstellungen</b>, unter „Signaturtext“ <b>HTML verwenden</b> aktivieren und den Code einfügen.</li><li>In anderen Programmen: Signatur-Einstellung suchen und die Signatur oder den HTML-Code einfügen.</li></ol>"
+  },
+  fr: {
+    title: "Signature mail Wifirst",
+    intro: "Créez votre signature Wifirst en trois étapes. Elle est en anglais par défaut, porte le bandeau du groupe et fonctionne dans Gmail, Outlook et Apple Mail.",
+    s1: "Renseignez vos informations", s2: "Vérifiez et copiez votre signature", s3: "Installez-la dans votre messagerie",
+    first: "Prénom", last: "Nom", role: "Fonction (en anglais)", mobile: "Mobile", phone: "Fixe (facultatif)",
+    address: "Adresse du bureau", email: "E-mail (facultatif)", linkedin: "Profil LinkedIn (facultatif)",
+    opt1: "Ligne libre 1 (facultatif, ex. numéro d'assistance)", opt2: "Ligne libre 2 (facultatif)",
+    banner: "Bandeau",
+    b_ni: "Network Intelligence", b_ni_d: "Par défaut pour tout le groupe.",
+    b_wanw: "We are now Wifirst", b_wanw_d: "Pour les équipes hotsplots et The Cloud pendant la transition.",
+    copy: "Copier la signature", copyhtml: "Copier le code HTML", copied: "Copié. Collez-la maintenant dans votre messagerie.", copiedhtml: "Code HTML copié.",
+    copyfail: "La copie automatique a échoué : sélectionnez la signature à la souris puis Ctrl/Cmd + C.",
+    t_other: "Téléphone et autres",
+    ph_first: "First name", ph_last: "Last name", ph_role: "Job title",
+    footer: "Une question ou un problème d'affichage ? Écrivez à sysadmin@wifirst.com.",
+    gmail: "<ol><li>Cliquez sur <b>Copier la signature</b> ci-dessus.</li><li>Dans Gmail, cliquez sur la roue crantée puis sur <b>Voir tous les paramètres</b>.</li><li>Dans l'onglet <b>Général</b>, descendez jusqu'à <b>Signature</b>, cliquez sur <b>Créer</b> et nommez-la « Wifirst ».</li><li>Cliquez dans le cadre de droite et collez (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>V</kbd>).</li><li>Sous <b>Valeurs par défaut de la signature</b>, sélectionnez votre adresse <b>@wifirst.com</b>, puis choisissez « Wifirst » pour les nouveaux e-mails et pour les réponses/transferts.</li><li>Descendez en bas de page et cliquez sur <b>Enregistrer les modifications</b>.</li></ol><p class='note'>La signature se règle par adresse d'envoi. Si vous envoyez encore depuis une autre adresse (@wifirst.fr, @hotsplots.de, @thecloud.eu…), refaites l'étape 5 pour celle-ci. Votre adresse d'envoi par défaut est basculée en @wifirst.com par l'IT : vous n'avez rien à faire.</p>",
+    outlook: "<h3>Nouvel Outlook et Outlook sur le web</h3><ol><li>Cliquez sur <b>Copier la signature</b> ci-dessus.</li><li>Ouvrez <b>Paramètres</b> (roue crantée) &gt; <b>Comptes</b> &gt; <b>Signatures</b>.</li><li>Cliquez sur <b>Nouvelle signature</b>, nommez-la « Wifirst » et collez (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Sous <b>Sélectionner les signatures par défaut</b>, choisissez-la pour les nouveaux messages et pour les réponses/transferts, puis <b>Enregistrer</b>.</li></ol><h3>Outlook classique pour Windows</h3><ol><li><b>Fichier</b> &gt; <b>Options</b> &gt; <b>Courrier</b> &gt; <b>Signatures…</b></li><li>Cliquez sur <b>Nouveau</b>, nommez-la « Wifirst » et collez dans la zone d'édition. Si une icône de collage apparaît, choisissez <b>Conserver la mise en forme source</b>.</li><li>À droite, choisissez votre compte et définissez la signature pour les nouveaux messages et les réponses/transferts. Validez par <b>OK</b>.</li></ol><h3>Outlook pour Mac</h3><ol><li><b>Outlook</b> &gt; <b>Réglages</b> &gt; <b>Signatures</b>, cliquez sur <b>+</b>.</li><li>Collez, nommez-la « Wifirst », enregistrez et fermez l'éditeur.</li><li>Sous <b>Choisir la signature par défaut</b>, sélectionnez votre compte et la signature.</li></ol>",
+    apple: "<ol><li>Cliquez sur <b>Copier la signature</b> ci-dessus.</li><li>Dans Mail, ouvrez <b>Mail</b> &gt; <b>Réglages</b> &gt; <b>Signatures</b>.</li><li>Sélectionnez votre compte Wifirst dans la colonne de gauche, cliquez sur <b>+</b> et nommez la signature « Wifirst ».</li><li>Décochez <b>Toujours utiliser ma police par défaut</b>.</li><li>Cliquez dans le cadre de droite, effacez son contenu et collez (<kbd>Cmd</kbd> + <kbd>V</kbd>).</li><li>Dans <b>Choisir la signature</b>, sélectionnez « Wifirst ». Fermez la fenêtre.</li></ol><p class='note'>Les images peuvent apparaître comme un petit cadre vide dans la fenêtre de réglages. Elles s'affichent normalement dans vos e-mails.</p>",
+    other: "<h3>Application Gmail (Android, iPhone)</h3><p>L'application ne gère que des signatures mobiles en texte brut. Laissez la signature mobile vide dans les paramètres de l'application : c'est alors votre signature Gmail web qui est utilisée.</p><h3>Mail sur iPhone / iPad</h3><ol><li>Depuis votre ordinateur, envoyez-vous un e-mail contenant votre nouvelle signature.</li><li>Sur le téléphone, ouvrez-le, faites un appui long sur la signature, sélectionnez-la puis <b>Copier</b>.</li><li>Allez dans <b>Réglages</b> &gt; <b>Apps</b> &gt; <b>Mail</b> &gt; <b>Signature</b> et collez. Si la mise en forme disparaît, secouez le téléphone et touchez <b>Annuler</b>.</li></ol><h3>Thunderbird et autres messageries</h3><ol><li>Cliquez sur <b>Copier le code HTML</b> ci-dessus.</li><li>Dans Thunderbird : <b>Paramètres des comptes</b>, cochez <b>Utiliser HTML</b> sous « Texte de signature » et collez le code.</li><li>Dans une autre messagerie : cherchez le réglage de signature et collez la signature ou le code HTML.</li></ol>"
+  }
+};
+
+/* ---------- Helpers ---------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function val(id) { return $(id).value.trim(); }
+function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : ""; }
+
+var lang = "en", tab = "gmail";
+
+/* ---------- Signature markup (tables + inline styles only: this is what mail clients keep) ---------- */
+function buildSignature() {
+  var t = I18N[lang];
+  var name = (val("f-first") || t.ph_first) + " " + (val("f-last") || t.ph_last);
+  var role = val("f-role") || t.ph_role;
+  var contact = [val("f-mobile"), val("f-phone"), val("f-address")].filter(Boolean).map(esc).join(" | ");
+  var email = val("f-email"), linkedin = safeUrl(val("f-linkedin"));
+  var extras = [val("f-opt1"), val("f-opt2")].filter(Boolean).map(esc).join("<br>");
+  var key = document.querySelector("input[name=banner]:checked").value;
+  var b = CONFIG.banners[key];
+  var P = 'margin:0;font-family:Verdana,Geneva,sans-serif;font-size:12px;line-height:1.4;';
+
+  var links = [];
+  if (email) links.push('<a href="mailto:' + esc(email) + '" style="color:#a5a5a5;text-decoration:none;">' + esc(email) + '</a>');
+  if (linkedin) links.push('<a href="' + esc(linkedin) + '" style="color:#008cc7;text-decoration:none;">LinkedIn</a>');
+
+  var h = '';
+  h += '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Verdana,Geneva,sans-serif;">';
+  h += '<tr>';
+  h += '<td valign="middle" style="padding:0 12px 0 0;border-right:1px solid #d1d1d1;">';
+  h += '<a href="' + CONFIG.site + '"><img src="' + CONFIG.logo + '" width="90" height="29" alt="Wifirst" style="display:block;border:0;width:90px;height:29px;"></a>';
+  h += '</td>';
+  h += '<td valign="middle" style="padding:0 0 0 12px;">';
+  h += '<p style="' + P + 'color:#008cc7;">' + esc(name) + '</p>';
+  h += '<p style="' + P + 'color:#808080;">' + esc(role) + '</p>';
+  if (contact) h += '<p style="' + P + 'color:#a5a5a5;">' + contact + '</p>';
+  if (links.length) h += '<p style="' + P + 'color:#a5a5a5;">' + links.join(" | ") + '</p>';
+  if (extras) h += '<p style="' + P + 'color:#a5a5a5;padding-top:6px;">' + extras + '</p>';
+  h += '</td>';
+  h += '</tr>';
+  h += '</table>';
+  h += '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">';
+  h += '<tr><td style="padding:12px 0 0 0;">';
+  h += '<a href="' + CONFIG.site + '"><img src="' + CONFIG.bannerBase + b.file + '" width="' + b.w + '" height="' + b.h + '" alt="' + esc(b.alt) + '" style="display:block;border:0;width:' + b.w + 'px;height:' + b.h + 'px;max-width:100%;"></a>';
+  h += '</td></tr>';
+  h += '</table>';
+  return h;
+}
+
+function render() { $("signature").innerHTML = buildSignature(); }
+
+function applyLang() {
+  var t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
+  document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang); });
+  $("f-first").placeholder = t.ph_first; $("f-last").placeholder = t.ph_last; $("f-role").placeholder = "Head of …";
+  showTab(tab); render();
+}
+
+function showTab(name) {
+  tab = name;
+  document.querySelectorAll(".tabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === name); });
+  $("panel").innerHTML = I18N[lang][name];
+}
+
+function flash(msg, ok) { var s = $("status"); s.textContent = msg; s.style.color = ok ? "#1a7f4b" : "#b3261e"; }
+
+function selectSignature() {
+  var r = document.createRange(); r.selectNodeContents($("signature"));
+  var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+
+function copyRich() {
+  var t = I18N[lang], html = buildSignature(), text = $("signature").innerText;
+  function fallback() {
+    selectSignature();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    if (ok) { window.getSelection().removeAllRanges(); flash(t.copied, true); } else { flash(t.copyfail, false); }
+  }
+  if (navigator.clipboard && window.ClipboardItem) {
+    navigator.clipboard.write([new ClipboardItem({
+      "text/html": new Blob([html], { type: "text/html" }),
+      "text/plain": new Blob([text], { type: "text/plain" })
+    })]).then(function () { flash(t.copied, true); }, fallback);
+  } else { fallback(); }
+}
+
+function copyHtml() {
+  var t = I18N[lang], html = buildSignature();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(html).then(function () { flash(t.copiedhtml, true); }, function () { flash(t.copyfail, false); });
+  } else {
+    var ta = document.createElement("textarea"); ta.value = html; document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); flash(ok ? t.copiedhtml : t.copyfail, ok);
+  }
+}
+
+/* ---------- Wiring ---------- */
+document.querySelectorAll("input").forEach(function (el) { el.addEventListener("input", render); el.addEventListener("change", render); });
+document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { lang = b.dataset.lang; applyLang(); }); });
+document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { showTab(b.dataset.tab); }); });
+$("copy-rich").addEventListener("click", copyRich);
+$("copy-html").addEventListener("click", copyHtml);
+
+var q = new URLSearchParams(location.search);
+if (I18N[q.get("lang")]) lang = q.get("lang");
+else if (/^de/i.test(navigator.language || "")) lang = "de";
+if (q.get("banner") === "wanw") document.querySelector("input[value=wanw]").checked = true;
+applyLang();
+</script>
+</body>
+</html>
